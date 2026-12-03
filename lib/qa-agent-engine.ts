@@ -93,13 +93,16 @@ function qaStreamIdleMs(): number {
     return 90_000;
 }
 
+const QA_LLM_REQUEST_TIMEOUT_SECONDS = 1200;
+const QA_LLM_REQUEST_TIMEOUT_MS = QA_LLM_REQUEST_TIMEOUT_SECONDS * 1000;
+
 async function streamQaProviderRequest(
     request: LlmRequestPayload,
     options?: { signal?: AbortSignal },
     callbacks?: QaStreamCallbacks,
 ): Promise<{ content: string; reasoning: string }> {
     const llmAbort = new AbortController();
-    const llmTimeout = setTimeout(() => llmAbort.abort(), 500_000);
+    const llmTimeout = setTimeout(() => llmAbort.abort(), QA_LLM_REQUEST_TIMEOUT_MS);
     const abortHandler = () => llmAbort.abort();
     if (options?.signal) {
         if (options.signal.aborted) llmAbort.abort();

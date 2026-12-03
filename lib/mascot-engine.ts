@@ -83,6 +83,8 @@ export type MascotChatStreamCallbacks = {
 };
 
 const MAX_TOOL_CONTEXT_IMAGES = 4;
+const MASCOT_LLM_REQUEST_TIMEOUT_SECONDS = 1200;
+const MASCOT_LLM_REQUEST_TIMEOUT_MS = MASCOT_LLM_REQUEST_TIMEOUT_SECONDS * 1000;
 
 // ── 消息构造 ──────────────────────────────────────────
 
@@ -406,7 +408,7 @@ async function streamMascotProviderRequest(
     },
 ): Promise<{ content: string; reasoning: string; rawResponse: string }> {
     const llmAbort = new AbortController();
-    const llmTimeout = setTimeout(() => llmAbort.abort(), 500_000);
+    const llmTimeout = setTimeout(() => llmAbort.abort(), MASCOT_LLM_REQUEST_TIMEOUT_MS);
     const abortHandler = () => llmAbort.abort();
     if (options?.signal) {
         if (options.signal.aborted) llmAbort.abort();
